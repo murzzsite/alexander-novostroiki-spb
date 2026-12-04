@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Карточки на Яндекс Картах, 2ГИС и Google | Александр Гилёв</title>
+<meta name="theme-color" content="#EDF0F1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..700&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF0F1;--paper:#F8F9F9;--ink:#121C25;--mut:#515D66;--line:#CDD5D8;--acc:#1F4A63;--accs:#F3EAD6;--acci:#8A6620;--ok:#17834a;--okbg:#e6f5ec;--fd:Unbounded,'Arial Black',system-ui,sans-serif;--ft:Onest,system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--ft);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar__in{max-width:760px;margin:0 auto;padding:10px 18px;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar__brand{font:700 17px/1.2 var(--fd);letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.bar__brand small{display:block;font:500 12.5px/1.3 var(--ft);color:var(--mut)}
+.bar a.go{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.wrap{max-width:760px;margin:0 auto;padding:30px 18px 60px}
+.kick{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--accs);color:var(--acci);font-weight:600;font-size:13.5px}
+h1{font:800 clamp(28px,7vw,44px)/1.08 var(--fd);letter-spacing:-.03em;margin:14px 0 14px;overflow-wrap:anywhere;text-wrap:balance}
+h2{font:700 clamp(21px,5vw,27px)/1.2 var(--fd);letter-spacing:-.02em;margin:44px 0 12px;text-wrap:balance}
+h3{font:700 17.5px/1.3 var(--fd);margin:0 0 8px}
+p{margin:0 0 10px}.lead{font-size:18px;color:var(--ink)}
+.mut{color:var(--mut);font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.toc a{font-size:14px;padding:7px 13px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.card>*:last-child{margin-bottom:0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px;margin:0;overflow-wrap:anywhere}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accs);color:var(--acci);font-weight:800;display:grid;place-items:center;font-size:14px}
+.tx{white-space:pre-line;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 0;font-size:16px;overflow-wrap:anywhere}
+.cp{margin-top:8px;min-height:44px;padding:9px 18px;border-radius:12px;border:1px solid var(--acc);background:var(--paper);color:var(--acc);font:600 15px var(--ft);cursor:pointer}
+.cp:hover{background:var(--accs)}.cp.ok{background:var(--okbg);border-color:#a9dbbd;color:var(--ok)}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl td{padding:10px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:12px}
+.tbl tr:last-child td{border-bottom:0}
+.pl{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acci);margin-bottom:4px}
+.tip{background:var(--accs);border-radius:14px;padding:12px 16px;margin:10px 0 0;font-size:15.5px}
+ul.dots{padding-left:20px;margin:0}ul.dots li{margin-bottom:6px}
+.grid2 h3{margin-top:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:420px){.wrap{padding:24px 14px 48px}.card{padding:15px}.bar a.go{padding:8px 12px;font-size:14px}}
+@media print{.bar,.cp{display:none!important}body{background:#fff}}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114861355', 'ym');
+
+    ym(114861355, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114861355" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+</head>
+<body>
+<header class="bar"><div class="bar__in"><a class="bar__brand" href="./">Александр Гилёв<small>карточки на картах</small></a><a class="go" href="./">На сайт</a></div></header>
+<main class="wrap">
+<span class="kick">Яндекс Карты · 2ГИС · Google</span>
+<h1>Карточки на картах: инструкция и готовые тексты</h1>
+<p class="lead">Покупатели новостроек часто ищут брокера прямо на картах: открывают Яндекс или 2ГИС, сравнивают карточки, читают отзывы. Бесплатная карточка ставит вас в этот поиск рядом с сайтом.</p>
+<p class="lead">Ниже по шагам, как завести карточку в Яндекс Бизнесе, 2ГИС и Google, и все тексты, которые туда нужно вставить. У каждого текста есть кнопка «Скопировать». Если карточка у вас уже где-то есть, не заводите вторую, а обновите существующую. На всё уйдёт 15-20 минут.</p>
+<nav class="toc" aria-label="Разделы"><a href="#how">Как завести</a><a href="#name">Название и рубрики</a><a href="#desc">Описание</a><a href="#svc">Услуги и цены</a><a href="#posts">Публикации</a><a href="#rev">Ответы на отзывы</a><a href="#photo">Фото</a></nav>
+<section id="how"><h2>1. Как завести карточку</h2>
+<div class="card"><h3>Яндекс Карты (через Яндекс Бизнес)</h3><ol class="steps"><li>Откройте business.yandex.ru, войдите в свой Яндекс-аккаунт и нажмите «Добавить организацию».</li><li>Название и рубрики возьмите из раздела 2 ниже.</li><li>Адрес: если у вас есть офис или постоянное место встреч с покупателями в Санкт-Петербурге, впишите ваш адрес. Если встречаетесь на объектах и в банках, выберите вариант без адреса (работа на выезде) и отметьте территорию: Санкт-Петербург, Ленинградская область, Москва.</li><li>Телефон: +7 911 951-81-86, как на сайте. Часы работы впишите ваши реальные.</li><li>Сайт: https://minaev-home.ru. В мессенджеры добавьте Telegram и WhatsApp по этому же номеру.</li><li>Описание вставьте полное из раздела 3, услуги из раздела 4.</li><li>Загрузите 5-7 фото из раздела 7 и выложите первую публикацию из раздела 5.</li><li>Яндекс подтвердит, что карточка ваша, звонком или кодом. После проверки карточка появится в поиске.</li></ol></div>
+<div class="card"><h3>2ГИС</h3><ol class="steps"><li>Откройте account.2gis.com и нажмите «Добавить организацию».</li><li>Название, рубрики, телефон и сайт те же, что в Яндексе. Описание полное из раздела 3.</li><li>2ГИС показывает только организации с реальным адресом, куда можно прийти. Если офиса нет, этот шаг можно пропустить: хватит Яндекса и Google.</li><li>2ГИС проверяет данные звонком, держите телефон рядом.</li></ol></div>
+<div class="card"><h3>Google (Google Бизнес-профиль)</h3><ol class="steps"><li>Откройте business.google.com, войдите в Google-аккаунт и нажмите «Добавить компанию».</li><li>Название из раздела 2, основная и дополнительные категории оттуда же.</li><li>Если офиса нет, на вопрос о приёме клиентов по адресу ответьте «нет» и укажите зону обслуживания: Санкт-Петербург, Ленинградская область, Москва.</li><li>Телефон +7 911 951-81-86 и сайт https://minaev-home.ru.</li><li>В описание вставьте полное описание из раздела 3. Услуги добавьте из раздела 4.</li><li>Подтвердите профиль так, как предложит Google: кодом по телефону, почте или коротким видео.</li></ol></div>
+<p class="tip">Везде пишите одинаковые название, телефон и сайт: карты сверяют данные между собой, и совпадение повышает доверие к карточке.</p>
+</section>
+<section id="name"><h2>2. Название и рубрики</h2>
+<div class="card"><span class="pl">Название, одинаковое на всех площадках</span><div class="tx">Александр Гилёв</div><button type="button" class="cp">Скопировать</button><p class="mut" style="margin-top:10px">Для частного специалиста название карточки это ваше имя. Слова вроде «новостройки СПб» в название не добавляйте: карты за это скрывают карточку. Специализацию покажут рубрики и описание.</p></div>
+<div class="card"><span class="pl">Яндекс Карты</span><div class="tx">Агентство недвижимости
+Риелторские услуги
+Ипотечный брокер</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">2ГИС</span><div class="tx">Агентства недвижимости
+Ипотечные брокеры</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Google</span><div class="tx">Агентство недвижимости (основная)
+Риелтор
+Ипотечный брокер</div><button type="button" class="cp">Скопировать</button></div>
+<p class="mut">Рубрики выбираются из списка площадки: начните вводить название и выберите ближайшую подсказку. Первой ставьте «Агентство недвижимости».</p>
+</section>
+<section id="desc"><h2>3. Описание</h2>
+<div class="card"><span class="pl">Короткое, 165 знаков</span><p class="mut">Для Google (первые строки описания), для поля «Коротко о компании» и подписи в соцсетях.</p><div class="tx">Подбор квартир в новостройках Санкт-Петербурга, Ленобласти и Москвы, помощь с ипотекой и сопровождение сделки до ключей. Для покупателя бесплатно: платит застройщик.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Полное, 765 знаков</span><p class="mut">Для поля «Описание» в Яндекс Бизнесе и 2ГИС.</p><div class="tx">Меня зовут Александр Гилёв, я брокер по недвижимости. Помогаю подобрать и купить квартиру в новостройке в Санкт-Петербурге, Ленинградской области и Москве. В сфере недвижимости с 14 марта 2022 года, продал более 130 квартир.
+
+Я не привязан к одному застройщику: сравниваю предложения разных застройщиков и подбираю жилой комплекс под ваш бюджет и задачи, варианты от 8 млн ₽.
+
+Помогаю подобрать банк и подать заявку на ипотеку через ипотечный центр с 16 банками-партнёрами, подбираю страховку среди 25 страховых компаний. Сопровождаю сделку до получения ключей, а перед подписанием акта квартиру проверяет оценочная компания «Авангард».
+
+Для покупателя всё это бесплатно: услугу оплачивает застройщик, цена квартиры от этого не растёт. Консультация тоже бесплатная.</div><button type="button" class="cp">Скопировать</button></div>
+</section>
+<section id="svc"><h2>4. Услуги и цены</h2><div class="card">
+<p class="mut">Для покупателя все услуги бесплатны: их оплачивает застройщик. Так и указывайте в поле цены.</p>
+<table class="tbl"><tr><td>Консультация по покупке новостройки</td><td>бесплатно</td></tr><tr><td>Подбор квартиры в новостройке</td><td>бесплатно</td></tr><tr><td>Помощь с ипотекой</td><td>бесплатно</td></tr><tr><td>Подбор страховки при ипотеке</td><td>бесплатно</td></tr><tr><td>Сопровождение сделки до получения ключей</td><td>бесплатно</td></tr><tr><td>Приёмка квартиры</td><td>бесплатно</td></tr></table>
+</div>
+<div class="card"><span class="pl">Услуга</span><div class="tx">Консультация по покупке новостройки
+Цена: бесплатно
+Определяем бюджет, район и требования к квартире.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Услуга</span><div class="tx">Подбор квартиры в новостройке
+Цена: бесплатно
+Сравниваю предложения разных застройщиков в Санкт-Петербурге, Ленинградской области и Москве. Варианты от 8 млн ₽.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Услуга</span><div class="tx">Помощь с ипотекой
+Цена: бесплатно
+Подбор банка и подача заявки через ипотечный центр с 16 банками-партнёрами. Решение принимает банк.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Услуга</span><div class="tx">Подбор страховки при ипотеке
+Цена: бесплатно
+Сравнение предложений 25 страховых компаний-партнёров.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Услуга</span><div class="tx">Сопровождение сделки до получения ключей
+Цена: бесплатно
+Документы, подписание, расчёты: вы знаете, что происходит сейчас и что будет дальше.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Услуга</span><div class="tx">Приёмка квартиры
+Цена: бесплатно
+Проверка квартиры оценочной компанией «Авангард» перед подписанием акта. Входит в сопровождение.</div><button type="button" class="cp">Скопировать</button></div>
+</section>
+<section id="posts"><h2>5. Первые публикации</h2><p class="mut">В Яндекс Бизнесе это раздел «Публикации», в 2ГИС «Новости», в Google «Добавить обновление». Первую выложите сразу, остальные раз в неделю.</p>
+<div class="card"><span class="pl">Публикация 1</span><h3>Почему брокер по новостройкам для покупателя бесплатен</h3><div class="tx">Услугу брокера по новостройке оплачивает застройщик. Цена квартиры для вас от этого не растёт: вы платите ту же стоимость, что и без брокера.
+
+Что входит: консультация, подбор квартиры среди предложений разных застройщиков, помощь с ипотекой, подбор страховки, сопровождение сделки до ключей и приёмка квартиры оценочной компанией «Авангард».
+
+Санкт-Петербург, Ленинградская область и Москва. Позвоните или напишите в Telegram и WhatsApp: +7 911 951-81-86.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Публикация 2</span><h3>Ипотека, если нет белой зарплаты</h3><div class="tx">Это один из самых частых вопросов. Ответ зависит от вашего формата дохода и первого взноса.
+
+Я смотрю ваши документы и подсказываю банки, где подходит ваш формат подтверждения дохода. Работаю через ипотечный центр с 16 банками-партнёрами и сравниваю их условия под ваш доход, взнос и срок.
+
+Одобрение не обещаю: решение всегда принимает банк. Но заявку подготовлю так, чтобы шансов было больше. Консультация бесплатная.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Публикация 3</span><h3>Приёмка квартиры: почему это важно</h3><div class="tx">Недочёты в новой квартире лучше найти до подписания акта, а не после переезда.
+
+Поэтому перед подписанием квартиру проверяет оценочная компания «Авангард». Все замечания фиксируются до того, как вы получите ключи.
+
+Приёмка входит в сопровождение, вы за неё не платите. Хотите подобрать квартиру в новостройке СПб, Ленобласти или Москвы? Напишите или позвоните: +7 911 951-81-86.</div><button type="button" class="cp">Скопировать</button></div>
+</section>
+<section id="rev"><h2>6. Ответы на отзывы</h2><p class="mut">Отвечайте на каждый отзыв в течение пары дней: карты это учитывают, а люди читают ответы не меньше самих отзывов.</p>
+<h3 style="margin-top:22px">На хорошие отзывы</h3>
+<div class="card"><div class="tx">Спасибо за отзыв! Рад, что всё прошло спокойно от подбора до ключей. Поздравляю с новой квартирой!</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><div class="tx">Благодарю за тёплые слова! Приятно, что сравнение застройщиков помогло выбрать именно ваш вариант. Если будут вопросы по дому или ипотеке, пишите.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><div class="tx">Спасибо, что нашли время написать. Хорошо, что с ипотекой удалось разобраться без лишних нервов. Буду рад помочь вашим близким, если они тоже соберутся покупать.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><div class="tx">Спасибо за доверие! Приёмка как раз для того и нужна, чтобы недочёты закрыли до ключей. Уютного новоселья!</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><div class="tx">Спасибо за оценку! Мне важно, чтобы на каждом шаге было понятно, что происходит и что будет дальше. Рад, что так и получилось.</div><button type="button" class="cp">Скопировать</button></div>
+<h3 style="margin-top:22px">На плохие отзывы</h3><p class="mut">Спокойно, без спора в комментариях, и с приглашением продолжить разговор лично.</p>
+<div class="card"><div class="tx">Мне жаль, что у вас осталось такое впечатление. Хочу разобраться в ситуации: позвоните или напишите мне, пожалуйста, +7 911 951-81-86 (Telegram, WhatsApp).</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><div class="tx">Спасибо, что написали прямо. Решение по ипотеке принимает банк, и я никогда не обещаю одобрение заранее. Давайте вместе посмотрим, какие варианты ещё есть в вашей ситуации, напишите мне.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><div class="tx">Понимаю ваше недовольство. Сроки сдачи и условия определяет застройщик, но я хочу понять, где мог предупредить вас раньше. Свяжитесь со мной, пожалуйста, по телефону +7 911 951-81-86.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><div class="tx">Жаль, что подобранные варианты вам не подошли. Подбор идёт под бюджет и задачи, и иногда с первого раза не попадаем. Напишите, что для вас важно, и я подберу ещё раз.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><div class="tx">Я не нашёл вашего обращения в своей истории. Если вы обращались под другим именем, напишите мне в Telegram по номеру +7 911 951-81-86, обязательно разберусь.</div><button type="button" class="cp">Скопировать</button></div>
+<div class="card"><span class="pl">Просьба об отзыве клиенту</span><div class="tx">Здравствуйте! Поздравляю с покупкой и спасибо за доверие. Если вам было удобно со мной работать, оставьте, пожалуйста, пару слов на Яндекс Картах: так другим покупателям проще выбрать брокера. Это займёт минуту.</div><button type="button" class="cp">Скопировать</button></div>
+</section>
+<section id="photo"><h2>7. Что сфотографировать</h2><div class="card"><ul class="dots"><li>Ваш портрет в деловой обстановке, лучше на фоне Невы или новостроек. Его поставьте главным фото.</li><li>Вы на объекте: у жилого комплекса, во дворе или в шоуруме застройщика.</li><li>Приёмка квартиры: пустая новая квартира, процесс осмотра (без лиц клиентов, если они не против).</li><li>Ключи от квартиры в руке: самое понятное фото про результат.</li><li>Рабочее место: планировки, ноутбук с расчётом ипотеки (без личных данных).</li><li>Новостройки Санкт-Петербурга и Ленинградской области, снятые вами.</li></ul></div><p class="mut">Фото лучше горизонтальные, при дневном свете, без чужих лиц и номеров документов. Карточки с фото люди открывают заметно чаще.</p></section>
+</main>
+<script>document.addEventListener("click",function(ev){var b=ev.target.closest(".cp");if(!b)return;var el=b.previousElementSibling;var t=el?el.innerText.trim():"";function ok(){b.textContent="Скопировано";b.classList.add("ok");setTimeout(function(){b.textContent="Скопировать";b.classList.remove("ok")},1800)}function fb(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(x){}document.body.removeChild(a)}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script>
+<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"alexander-novostroiki-spb",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+</body>
+</html>
