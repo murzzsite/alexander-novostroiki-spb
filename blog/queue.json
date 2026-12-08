@@ -1,0 +1,24 @@
+{
+  "site": "https://minaev-home.ru",
+  "updated": "2026-12-08",
+  "awaiting": [
+    {
+      "slug": "ipoteka-na-novostroyku-bez-beloy-zarplaty",
+      "path": "articles/ipoteka-na-novostroyku-bez-beloy-zarplaty.md",
+      "title": "Ипотека на новостройку без белой зарплаты: как подготовиться",
+      "description": "Что делать, если доход не весь официальный: какие вопросы задать банку, как подготовить документы и оценить платёж по ипотеке.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://minaev-home.ru/blog/preview/a473f9fb0a8b/ipoteka-na-novostroyku-bez-beloy-zarplaty/"
+    },
+    {
+      "slug": "kak-kupit-kvartiru-v-novostroyke-spb",
+      "path": "articles/kak-kupit-kvartiru-v-novostroyke-spb.md",
+      "title": "Как купить квартиру в новостройке Санкт-Петербурга: шесть этапов",
+      "description": "Путь покупки квартиры в новостройке Санкт-Петербурга и области: подбор, ипотека, страховка, сделка, приёмка и ключи.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://minaev-home.ru/blog/preview/861d53ecd933/kak-kupit-kvartiru-v-novostroyke-spb/"
+    }
+  ],
+  "scheduled": [],
+  "published": []
+}

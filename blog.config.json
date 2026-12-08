@@ -1,0 +1,40 @@
+{
+  "siteName": "Александр Гилёв",
+  "siteUrl": "https://minaev-home.ru",
+  "lang": "ru",
+  "repo": "murzzsite/alexander-novostroiki-spb",
+  "ref": "YX7MEERTPQ",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Покупка квартиры в новостройке Санкт-Петербурга, Ленинградской области и Москвы",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Александр Гилёв",
+    "jobTitle": "брокер по недвижимости",
+    "type": "Person"
+  },
+  "ctaTitle": "Остались вопросы?",
+  "ctaText": "Ответьте на несколько коротких вопросов: так будет проще подготовить подходящие варианты. Консультация бесплатная.",
+  "ctaButton": "Подобрать квартиру",
+  "ctaUrl": "/#contact",
+  "disclaimer": "Материал носит справочный характер и не является публичной офертой или финансовой консультацией. Условия ипотечных программ и застройщиков меняются, решение по кредиту принимает банк.",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/presentation.html"
+  ],
+  "indexNowKey": "65916f71c27ad057b965ffcbee8b83c8",
+  "previewSecret": "9a179e9b3a46e671",
+  "theme": {
+    "accent": "var(--mk-accent)",
+    "surface": "var(--mk-surface)",
+    "soft": "var(--mk-muted)",
+    "line": "var(--line)",
+    "accent-soft": "color-mix(in srgb, var(--mk-accent) 10%, #ffffff)",
+    "bg": "var(--mk-bg)",
+    "ink": "var(--mk-text)",
+    "text": "var(--mk-text)"
+  }
+}
