@@ -1,6 +1,6 @@
 {
   "site": "https://minaev-home.ru",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "awaiting": [
     {
       "slug": "ipoteka-na-novostroyku-bez-beloy-zarplaty",
@@ -17,16 +17,15 @@
       "description": "Путь покупки квартиры в новостройке Санкт-Петербурга и области: подбор, ипотека, страховка, сделка, приёмка и ключи.",
       "reading_time": "2 мин чтения",
       "preview_url": "https://minaev-home.ru/blog/preview/861d53ecd933/kak-kupit-kvartiru-v-novostroyke-spb/"
-    },
-    {
-      "slug": "priemka-kvartiry-v-novostroyke",
-      "path": "articles/priemka-kvartiry-v-novostroyke.md",
-      "title": "Приёмка квартиры в новостройке до подписания акта",
-      "description": "Что проверить на приёмке квартиры в новостройке до подписания акта: стены, окна, коммуникации, документы и фиксация недочётов.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://minaev-home.ru/blog/preview/0c8d6c8301ce/priemka-kvartiry-v-novostroyke/"
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "priemka-kvartiry-v-novostroyke",
+      "title": "Приёмка квартиры в новостройке до подписания акта",
+      "url": "https://minaev-home.ru/blog/priemka-kvartiry-v-novostroyke/",
+      "date": "2026-12-21"
+    }
+  ]
 }
