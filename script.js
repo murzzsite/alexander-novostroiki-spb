@@ -1,7 +1,5 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/YX7MEERTPQ';
-/* Номер счётчика Яндекс.Метрики. Пока не создан: оставить 0, цели и события уже готовы.
-   Когда появится номер, вписать сюда, счётчик подключится после согласия на cookie. */
-const YM_ID = 0;
+const YM_ID = 114861355;
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -14,25 +12,9 @@ const YM_ID = 0;
 
   /* ---------- цели Метрики ---------- */
   const goal = (name, params) => { safe(() => { if (YM_ID && window.ym) window.ym(YM_ID, 'reachGoal', name, params); }); };
-  const loadMetrika = () => {
-    if (!YM_ID || window.__ymLoaded) return; window.__ymLoaded = true;
-    (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-    window.ym(YM_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
-  };
 
   /* ---------- общее состояние заявки ---------- */
   const lead = { interest: 'Подбор квартиры', place: null, calc: null };
-
-  /* ---------- cookie ---------- */
-  safe(() => {
-    const ck = $('cookie'); let v = null;
-    try { v = localStorage.getItem('cookie_choice'); } catch (e) {}
-    if (v === 'yes') loadMetrika();
-    if (!v) ck.hidden = false;
-    const set = x => { ck.hidden = true; try { localStorage.setItem('cookie_choice', x); } catch (e) {} if (x === 'yes') loadMetrika(); };
-    $('cookieOk').addEventListener('click', () => set('yes'));
-    $('cookieNo').addEventListener('click', () => set('no'));
-  });
 
   /* ---------- ключ: геометрия лезвия ---------- */
   const NOTCH = [26, 34, 18, 30, 22, 38];

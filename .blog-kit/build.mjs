@@ -122,14 +122,13 @@ function md(src) {
 const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ---------- site chrome (из index.html) ----------
-let indexHtml, headerHtml, footerHtml, metrika, hitScript, headLinks, themeColor, hasScript;
+let indexHtml, headerHtml, footerHtml, hitScript, headLinks, themeColor, hasScript;
 const rewrite = html => html.replace(/(\s(?:href|src))="([^"]*)"/g, (_, a, u) => `${a}="${/^(https?:|\/\/|mailto:|tel:|data:|javascript:)/i.test(u) ? u : u.startsWith('#') ? BASE + '/' + u : fixUrl(u)}"`);
 function loadChrome() {
   indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const grab = re => { const m = indexHtml.match(re); return m ? rewrite(m[0]) : ''; };
   headerHtml = grab(/<header[\s\S]*?<\/header>/i);
   footerHtml = grab(/<footer[\s\S]*?<\/footer>/i);
-  metrika = (indexHtml.match(/<!--\s*Yandex\.Metrika counter\s*-->[\s\S]*?<!--\s*\/Yandex\.Metrika counter\s*-->/i) || [''])[0];
   hitScript = (indexHtml.match(/<script>\(function\(\)\{try\{var u="https:\/\/lead-relay[^"]*\/hit"[\s\S]*?<\/script>/) || [''])[0];
   headLinks = (indexHtml.match(/<head>([\s\S]*?)<\/head>/i)?.[1].match(/<link[^>]+>/gi) || [])
     .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).join('\n');
@@ -168,7 +167,7 @@ ${body}
 </main>
 ${footerHtml}
 ${hasScript ? `<script src="${BASE}/script.js" defer></script>` : ''}
-${metrika}
+${fs.existsSync(path.join(ROOT, 'cookie.js')) ? `<script src="${BASE}/cookie.js" defer data-metrika></script>` : ''}
 ${hitScript}
 </body>
 </html>`;
