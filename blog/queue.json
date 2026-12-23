@@ -1,6 +1,6 @@
 {
   "site": "https://minaev-home.ru",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "awaiting": [
     {
       "slug": "ipoteka-na-novostroyku-bez-beloy-zarplaty",
@@ -9,6 +9,14 @@
       "description": "Что делать, если доход не весь официальный: какие вопросы задать банку, как подготовить документы и оценить платёж по ипотеке.",
       "reading_time": "2 мин чтения",
       "preview_url": "https://minaev-home.ru/blog/preview/a473f9fb0a8b/ipoteka-na-novostroyku-bez-beloy-zarplaty/"
+    },
+    {
+      "slug": "sravnenie-novostroek-spb-na-odnom-liste",
+      "path": "articles/sravnenie-novostroek-spb-na-odnom-liste.md",
+      "title": "Как сравнить три новостройки Санкт-Петербурга на одном листе",
+      "description": "На просмотре нескольких проектов легко запомнить презентации и забыть детали. Заведите один лист на три объекта: это позволит сопоставить характеристики и оставить вопросы застройщику.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://minaev-home.ru/blog/preview/e6c734e3d6b2/sravnenie-novostroek-spb-na-odnom-liste/"
     }
   ],
   "scheduled": [
