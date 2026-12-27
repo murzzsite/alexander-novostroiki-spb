@@ -5,7 +5,7 @@ slug: "sravnenie-novostroek-spb-na-odnom-liste"
 h1: "Как сравнить три новостройки Санкт-Петербурга на одном листе"
 category: "Выбор новостройки"
 keywords: []
-status: approved
+status: published
 notified: true
 date: 2026-12-27
 ---

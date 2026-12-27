@@ -1,6 +1,6 @@
 {
   "site": "https://minaev-home.ru",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "awaiting": [
     {
       "slug": "ipoteka-na-novostroyku-bez-beloy-zarplaty",
@@ -16,14 +16,15 @@
       "slug": "chto-uznat-o-sdache-novostroyki",
       "title": "Что уточнить о доме и квартире до покупки в новостройке",
       "date": "2026-12-30"
-    },
-    {
-      "slug": "sravnenie-novostroek-spb-na-odnom-liste",
-      "title": "Как сравнить три новостройки Санкт-Петербурга на одном листе",
-      "date": "2026-12-27"
     }
   ],
   "published": [
+    {
+      "slug": "sravnenie-novostroek-spb-na-odnom-liste",
+      "title": "Как сравнить три новостройки Санкт-Петербурга на одном листе",
+      "url": "https://minaev-home.ru/blog/sravnenie-novostroek-spb-na-odnom-liste/",
+      "date": "2026-12-27"
+    },
     {
       "slug": "kak-kupit-kvartiru-v-novostroyke-spb",
       "title": "Как купить квартиру в новостройке Санкт-Петербурга: шесть этапов",
