@@ -1,6 +1,6 @@
 {
   "site": "https://minaev-home.ru",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [
     {
       "slug": "ipoteka-na-novostroyku-bez-beloy-zarplaty",
@@ -19,6 +19,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "kak-proverit-dorogu-do-novostroiki",
+      "title": "Как проверить дорогу до новостройки перед покупкой",
+      "url": "https://minaev-home.ru/blog/kak-proverit-dorogu-do-novostroiki/",
+      "date": "2026-12-28"
+    },
     {
       "slug": "sravnenie-novostroek-spb-na-odnom-liste",
       "title": "Как сравнить три новостройки Санкт-Петербурга на одном листе",
