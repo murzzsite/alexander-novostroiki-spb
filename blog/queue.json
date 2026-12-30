@@ -1,6 +1,6 @@
 {
   "site": "https://minaev-home.ru",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "awaiting": [
     {
       "slug": "ipoteka-na-novostroyku-bez-beloy-zarplaty",
@@ -11,14 +11,14 @@
       "preview_url": "https://minaev-home.ru/blog/preview/a473f9fb0a8b/ipoteka-na-novostroyku-bez-beloy-zarplaty/"
     }
   ],
-  "scheduled": [
+  "scheduled": [],
+  "published": [
     {
       "slug": "chto-uznat-o-sdache-novostroyki",
       "title": "Что уточнить о доме и квартире до покупки в новостройке",
+      "url": "https://minaev-home.ru/blog/chto-uznat-o-sdache-novostroyki/",
       "date": "2026-12-30"
-    }
-  ],
-  "published": [
+    },
     {
       "slug": "kak-proverit-dorogu-do-novostroiki",
       "title": "Как проверить дорогу до новостройки перед покупкой",

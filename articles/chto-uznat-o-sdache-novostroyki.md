@@ -5,7 +5,7 @@ slug: "chto-uznat-o-sdache-novostroyki"
 h1: "Что уточнить о доме и квартире до покупки в новостройке"
 category: "Выбор новостройки"
 keywords: []
-status: approved
+status: published
 notified: true
 date: 2026-12-30
 ---
