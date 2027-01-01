@@ -269,8 +269,25 @@ const YM_ID = 114861355;
     return parts.join(', ');
   };
 
+  let sendingLead = false;
+  async function submitLead(options) {
+    const request = new AbortController();
+    const deadline = setTimeout(() => request.abort(), 15000);
+    sendingLead = true;
+    try {
+      const response = await fetch(LEAD_ENDPOINT, { ...options, signal: request.signal });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const receipt = await response.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
+    } finally {
+      clearTimeout(deadline);
+      sendingLead = false;
+    }
+  }
+
   form.addEventListener('submit', async e => {
-    e.preventDefault(); if (sent) return;
+    e.preventDefault();
+    if (sendingLead) return; if (sent) return;
     keepContact();
     const fail = (m, id) => { qStatus.textContent = m; qStatus.className = 'lead-form__status err'; const el = id && $(id); if (el) el.focus(); };
     if (!contact.name.trim()) return fail('Напишите, как к вам обращаться.', 'f-name');
@@ -288,8 +305,7 @@ const YM_ID = 114861355;
     const src = source(); if (src) payload['Источник'] = src;
     const btn = $('qSubmit'), orig = btn.textContent; btn.disabled = true; btn.textContent = 'Отправляем...';
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      await submitLead({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       sent = true; goal('lead', { priority: priority() });
       qBar.firstElementChild.style.width = '100%';
       qStep.textContent = 'Готово'; qLeft.textContent = '';
@@ -299,7 +315,7 @@ const YM_ID = 114861355;
       console.error(err); goal('lead_error');
       btn.disabled = false; btn.textContent = orig;
       qStatus.className = 'lead-form__status err';
-      qStatus.innerHTML = 'Не получилось отправить. Нажмите ещё раз или позвоните: <a href="tel:+79119518186">+7 911 951-81-86</a>.';
+      qStatus.innerHTML = 'Не удалось подтвердить отправку. Ответы сохранены на странице. Можно позвонить напрямую: <a href="tel:+79119518186">+7 911 951-81-86</a>.';
     }
   });
   renderStep(false);
